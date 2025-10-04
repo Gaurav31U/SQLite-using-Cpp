@@ -26,7 +26,7 @@ int main(int argc, char* argv[]) {
         }
 
         // Uncomment this to pass the first stage
-        // database_file.seekg(16);  // Skip the first 16 bytes of the header
+        database_file.seekg(16);  // Skip the first 16 bytes of the header
         // 
         char buffer[2];
         database_file.read(buffer, 2);
