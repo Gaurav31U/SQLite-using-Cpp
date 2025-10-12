@@ -40,6 +40,37 @@ int main(int argc, char* argv[]) {
         database_file.read(buffer , 2) ; 
         unsigned short tables_num = (static_cast<unsigned char>(buffer[1]) | (static_cast<unsigned char>(buffer[0]) << 8));
         std::cout << "number of tables: " << tables_num << std::endl ;
+    }else if(command == ".tables"){
+        std::ifstream database_file(database_file_path, std::ios::binary);
+        if (!database_file) {
+            std::cerr << "Failed to open the database file" << std::endl;
+            return 1;
+        }
+
+        database_file.seekg(100 + 3) ; 
+        char buffer[2];
+        database_file.read(buffer , 2) ; 
+        unsigned short tables_num = (static_cast<unsigned char>(buffer[1]) | (static_cast<unsigned char>(buffer[0]) << 8));
+        
+        for(int i = 0 ; i < tables_num ; i++){
+            // Each entry in the table schema starts with a 1-byte type identifier, followed by a null-terminated string representing the table name.
+            char type_identifier;
+            database_file.read(&type_identifier, 1);
+            
+            std::string table_name;
+            char ch;
+            while (database_file.get(ch) && ch != '\0') {
+                table_name += ch;
+            }
+            
+            std::cout << table_name << std::endl;
+            
+            // Skip the rest of the entry (assuming fixed size for simplicity)
+            database_file.seekg(31 - table_name.size(), std::ios::cur);
+        }
+    } else {
+        std::cerr << "Unknown command: " << command << std::endl;
+        return 1;
     }
 
     return 0;
