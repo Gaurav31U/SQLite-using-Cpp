@@ -77,15 +77,17 @@ You can run the executable with a database file and a command.
     # Output:
     # apples oranges sqlite_sequence superheroes
     ```
+    How listing of table works at Byte Level
+    ![byte_parser](./byte_parser.svg)
 
-3.  **Count rows in a table:**
+4.  **Count rows in a table:**
     ```bash
     ./my_sqlite sample.db "SELECT count(*) FROM superheroes"
     # Output:
     # 4
     ```
 
-4.  **Select all columns (full table scan):**
+5.  **Select all columns (full table scan):**
     ```bash
     ./my_sqlite sample.db "SELECT id, name, alias FROM superheroes"
     # Output:
@@ -95,7 +97,7 @@ You can run the executable with a database file and a command.
     # 4|Diana Prince|Wonder Woman
     ```
 
-5.  **Select specific rows using an index:**
+6.  **Select specific rows using an index:**
     (Assuming an index exists on the `name` column)
     ```bash
     ./my_sqlite sample.db "SELECT id, alias FROM superheroes WHERE name = 'Peter Parker'"
