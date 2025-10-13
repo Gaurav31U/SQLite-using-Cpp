@@ -9,7 +9,6 @@
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 800)">
 <title>%3</title>
 <polygon fill="#f5f5f5" stroke="transparent" points="-4,4 -4,-800 498,-800 498,4 -4,4"/>
-<text text-anchor="middle" x="247" y="-9.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#333333">Visualizing the Byte&#45;Level Journey to Find a Table Name in SQLite</text>
 <g id="clust1" class="cluster">
 <title>cluster_page</title>
 <polygon fill="#e8daef" stroke="#e8daef" points="51.1,-487 51.1,-788 287.1,-788 287.1,-487 51.1,-487"/>
