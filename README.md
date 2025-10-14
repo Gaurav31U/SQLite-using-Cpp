@@ -104,6 +104,9 @@ You can run the executable with a database file and a command.
     # Output:
     # 3|Spider-Man
     ```
+**How The Select and Where clause works**
+
+![query](./select_query_flow.svg)
 
 ## Limitations and Future Work
 
