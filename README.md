@@ -77,8 +77,9 @@ You can run the executable with a database file and a command.
     # Output:
     # apples oranges sqlite_sequence superheroes
     ```
-   **How listing of table works at Byte Level**
-    ![byte_parser](./byte_parser.svg)
+**How listing of table works at Byte Level**
+   
+![byte_parser](./byte_parser.svg)
 
 4.  **Count rows in a table:**
     ```bash
